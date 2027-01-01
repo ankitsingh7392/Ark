@@ -6,7 +6,7 @@
 
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.4+-F7931E.svg?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e.svg)](../../LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-22c55e.svg)](../../LICENSE)
 
 ---
 
@@ -116,4 +116,4 @@ well under a second.
 
 ## License
 
-[MIT](../../LICENSE)
+[Apache 2.0](../../LICENSE)
