@@ -4,7 +4,7 @@
 
 [![CI](https://github.com/ankitsingh7392/project-ark/actions/workflows/ci.yml/badge.svg)](https://github.com/ankitsingh7392/project-ark/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-22c55e.svg)](LICENSE)
+[![License: Apache 2.0](https://img.shields.io/badge/license-Apache%202.0-22c55e.svg)](LICENSE)
 [![Code style: ruff](https://img.shields.io/badge/code%20style-ruff-D7FF64.svg)](https://github.com/astral-sh/ruff)
 
 ---
@@ -15,7 +15,6 @@
 |--------|--------|---------------|-----------|
 | [**apps/ats**](apps/ats/) | Recruitment automation | TF-IDF weighted Word2Vec + fuzzy skill extraction | FastAPI REST service, Docker |
 | [**apps/lexiscan**](apps/lexiscan/) | Support ticket routing | TF-IDF + Multinomial Naïve Bayes with confidence thresholding | Python library + CLI |
-| [**apps/finrag**](apps/finrag/) | Financial document intelligence (SEC filings) | Hybrid retrieval + reranking + cited generation, eval-gated — *in progress: ingestion* | FastAPI REST service, Docker Compose |
 
 ---
 
@@ -51,17 +50,9 @@ Raw text ──► Vectoriser (BoW / TF-IDF) ──► Naïve Bayes ──► Ca
 
 → Full docs: [`apps/lexiscan/README.md`](apps/lexiscan/README.md)
 
-### `apps/finrag` — SEC Filings Question Answering *(in progress)*
+### Moved: `finrag` is now [filing-recast](https://github.com/ankitsingh7392/filing-recast)
 
-Answers an analyst's questions about 10-K / 10-Q filings with the stated figure and a citation to the printed page, and refuses when the filing does not contain the answer. The deliverable is the measurement: a golden set written from the documents, retrieval and generation scored separately, and an ablation table showing what each change bought.
-
-**Built so far:** a rate-limited, idempotent EDGAR downloader and a page parser. Together they have ingested 620 filings from 20 companies (45,816 pages) and mapped 96.8 % of pages to their printed page number. 54 tests, 97 % coverage.
-
-```
-Filing ──► Parser ──► Structure-aware chunks ──► pgvector + FTS ──► Hybrid + RRF ──► Rerank ──► Cited answer / refusal
-```
-
-→ Full docs: [`apps/finrag/README.md`](apps/finrag/README.md)
+Question answering over SEC filings has its own repository, with its full history.
 
 ---
 
@@ -112,20 +103,11 @@ project-ark/
 │   │   ├── tests/                  # Model-free pytest suite
 │   │   ├── Dockerfile
 │   │   └── pyproject.toml
-│   ├── lexiscan/                   # Text classification engine
-│   │   ├── lexiscan.py             # TF-IDF / BoW + Naïve Bayes model
-│   │   ├── main.py                 # Train + classify CLI
-│   │   ├── data/                   # Labelled training tickets
-│   │   ├── tests/
-│   │   └── pyproject.toml
-│   └── finrag/                     # SEC filings question answering (in progress)
-│       ├── app/                    # FastAPI: config, API contract, /health
-│       ├── ingest/                 # EDGAR downloader, page parser, inspection CLI
-│       ├── data/golden_set.jsonl   # Q/A pairs written from the filings
-│       ├── evals/                  # Golden-set schema + eval runner (merge gate)
-│       ├── docs/                   # brief, architecture (C4), ADRs
+│   └── lexiscan/                   # Text classification engine
+│       ├── lexiscan.py             # TF-IDF / BoW + Naïve Bayes model
+│       ├── main.py                 # Train + classify CLI
+│       ├── data/                   # Labelled training tickets
 │       ├── tests/
-│       ├── docker-compose.yml      # Postgres + pgvector, API
 │       └── pyproject.toml
 │
 ├── libs/                           # Shared code, created only when a pattern repeats across apps (ADR 002)
@@ -188,4 +170,4 @@ make hooks
 
 ## License
 
-[MIT](LICENSE)
+[Apache 2.0](LICENSE)
